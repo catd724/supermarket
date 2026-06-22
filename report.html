@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Enterprise Supermarket Management System (ESMS) - Project Report</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+        @page {
+            size: A4 portrait;
+            margin: 0;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 210mm;
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            color: #2d3748;
+            font-size: 10.5pt;
+            line-height: 1.5;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        /* 10 Pages, each fitting on an A4 sheet exactly */
+        .page {
+            width: 210mm;
+            height: 297mm;
+            padding: 18mm 20mm 15mm 20mm;
+            page-break-after: always;
+            page-break-inside: avoid;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            background-color: #ffffff;
+            overflow: hidden;
+        }
+
+        /* Header and Footer styles */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1.5px solid #00adb5;
+            padding-bottom: 3mm;
+            margin-bottom: 5mm;
+            font-size: 8.5pt;
+            color: #718096;
+            font-weight: 500;
+        }
+
+        .page-header .project-title {
+            color: #1a365d;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .page-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 3mm;
+            margin-top: 5mm;
+            font-size: 8.5pt;
+            color: #718096;
+            font-weight: 500;
+        }
+
+        .page-content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* General Typography */
+        h1, h2, h3, h4 {
+            color: #1a365d;
+            margin-top: 0;
+            font-weight: 700;
+        }
+
+        h1 {
+            font-size: 20pt;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 4px;
+            margin-bottom: 15px;
+        }
+
+        h2 {
+            font-size: 14pt;
+            margin-bottom: 10px;
+            color: #2c5282;
+            display: flex;
+            align-items: center;
+        }
+
+        h2::before {
+            content: "";
+            display: inline-block;
+            width: 4px;
+            height: 16px;
+            background-color: #00adb5;
+            margin-right: 8px;
+            border-radius: 2px;
+        }
+
+        h3 {
+            font-size: 11pt;
+            margin-bottom: 6px;
+            color: #4a5568;
+        }
+
+        p {
+            margin-top: 0;
+            margin-bottom: 10px;
+            text-align: justify;
+            color: #4a5568;
+        }
+
+        strong {
+            color: #1a365d;
+            font-weight: 600;
+        }
+
+        /* Tables styling */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 12px;
+            font-size: 9.5pt;
+        }
+
+        th, td {
+            padding: 7px 10px;
+            text-align: left;
+            border: 1px solid #e2e8f0;
+        }
+
+        th {
+            background-color: #f7fafc;
+            color: #1a365d;
+            font-weight: 600;
+            border-bottom: 2px solid #cbd5e0;
+        }
+
+        tr:nth-child(even) {
+            background-color: #fcfdfe;
+        }
+
+        /* Highlights & Badges */
+        .badge {
+            display: inline-block;
+            padding: 2px 6px;
+            font-size: 8pt;
+            font-weight: 600;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+        .badge-primary { background-color: #ebf8ff; color: #2b6cb0; border: 1px solid #bee3f8; }
+        .badge-secondary { background-color: #e6fffa; color: #319795; border: 1px solid #b2f5ea; }
+        .badge-danger { background-color: #fff5f5; color: #c53030; border: 1px solid #fed7d7; }
+
+        /* Code snippets style */
+        pre {
+            background-color: #f7fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 4px;
+            padding: 8px 12px;
+            margin-top: 0;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+
+        code {
+            font-family: 'JetBrains Mono', Consolas, monospace;
+            font-size: 8.5pt;
+            color: #c53030;
+        }
+
+        pre code {
+            color: #2d3748;
+        }
+
+        /* Page 1 (Cover Page) Styling */
+        .cover-page {
+            justify-content: space-between;
+            align-items: center;
+            padding: 30mm 20mm 25mm 20mm;
+            text-align: center;
+        }
+
+        .cover-header {
+            font-size: 12pt;
+            font-weight: 600;
+            color: #718096;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .cover-title-container {
+            margin-top: 25mm;
+        }
+
+        .cover-title {
+            font-size: 26pt;
+            font-weight: 800;
+            color: #1a365d;
+            line-height: 1.25;
+            margin-bottom: 5px;
+            letter-spacing: -0.5px;
+        }
+
+        .cover-subtitle {
+            font-size: 13pt;
+            font-weight: 400;
+            color: #4a5568;
+            margin-bottom: 15mm;
+            max-width: 550px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cover-divider {
+            width: 120px;
+            height: 4px;
+            background-color: #00adb5;
+            margin: 0 auto;
+            border-radius: 2px;
+        }
+
+        .cover-details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            width: 100%;
+            max-width: 600px;
+            margin-top: 30mm;
+            text-align: left;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 15px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cover-detail-item {
+            margin-bottom: 10px;
+        }
+
+        .cover-detail-label {
+            font-size: 8.5pt;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #a0aec0;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .cover-detail-value {
+            font-size: 11pt;
+            color: #2d3748;
+            font-weight: 500;
+        }
+
+        .cover-footer {
+            margin-top: 25mm;
+            font-size: 10pt;
+            color: #718096;
+            font-weight: 500;
+        }
+
+        /* Lists layout */
+        ul {
+            margin-top: 0;
+            margin-bottom: 10px;
+            padding-left: 20px;
+            color: #4a5568;
+        }
+
+        li {
+            margin-bottom: 5px;
+        }
+
+        /* CSS sections and diagrams containers */
+        .diagram-container {
+            background-color: #f8fafc;
+            border: 1px dashed #cbd5e0;
+            border-radius: 6px;
+            padding: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .wireframe-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 5px;
+        }
+
+        .wireframe-card {
+            border: 1px solid #cbd5e0;
+            border-radius: 6px;
+            padding: 10px;
+            background-color: #f7fafc;
+        }
+
+        .wireframe-card h3 {
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 4px;
+            margin-bottom: 8px;
+            color: #1a365d;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= PAGE 1: COVER PAGE ================= -->
+    <div class="page">
+        <div class="cover-page">
+            <div class="cover-header">
+                Academic Project Report
+            </div>
+            
+            <div class="cover-title-container">
+                <div class="cover-title" style="font-size: 24pt;">ENTERPRISE SUPERMARKET MANAGEMENT SYSTEM</div>
+                <div class="cover-subtitle">A Layered MVC + DAO Desktop ERP & MS SQL Server Database Management System</div>
+                <div class="cover-divider"></div>
+            </div>
+
+            <div class="cover-details-grid" style="grid-template-columns: 1.2fr 0.8fr; gap: 10px; margin-top: 15mm;">
+                <div class="cover-detail-item" style="grid-column: span 2; border-bottom: 1px dashed #cbd5e0; padding-bottom: 8px;">
+                    <div class="cover-detail-label">Subject</div>
+                    <div class="cover-detail-value" style="font-weight: 700;">Database Management System</div>
+                </div>
+                <div class="cover-detail-item" style="border-right: 1px dashed #cbd5e0;">
+                    <div class="cover-detail-label">Submitted By (Group Members)</div>
+                    <div class="cover-detail-value" style="font-size: 9.5pt; line-height: 1.45;">
+                        Muhammad Kashif (2024-UAM-1986)<br>
+                        Abdullah (2024-UAM-2019)<br>
+                        Rao Muhammad Tariq Waheed (2024-UAM-2001)<br>
+                        Usaid Ul Lah (2024-UAM-1990)
+                    </div>
+                </div>
+                <div class="cover-detail-item" style="padding-left: 15px;">
+                    <div class="cover-detail-label">Project Instructor</div>
+                    <div class="cover-detail-value" style="font-size: 11pt; font-weight: 600; padding-top: 5px;">Sir Abdullah Bukhari</div>
+                </div>
+            </div>
+
+            <div class="cover-footer">
+                University of Agriculture, Multan (2024-28) &mdash; Institute of Computing
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= PAGE 2: ABSTRACT & INTRODUCTION ================= -->
+    <div class="page">
+        <div class="page-header">
+            <span class="project-title">Enterprise Supermarket Management System (ESMS)</span>
+            <span>Page 2 of 9</span>
+        </div>
+        <div class="page-content">
+            <h1>1. Abstract & Introduction</h1>
+            
+            <h2>1.1 Project Abstract</h2>
+            <p>
+                The <strong>Enterprise Supermarket Management System (ESMS)</strong> is a production-grade retail software suite designed to solve inventory management, checkout register, supplier logistics, and operational audit trailing. In standard multi-lane supermarket environments, transaction processing speed, inventory level consistency, and financial accounting data integrity are paramount.
+            </p>
+            <p>
+                ESMS employs a decoupled MVC + DAO Java 21 desktop application client integrated with a robust <strong>Microsoft SQL Server</strong> database. To guarantee absolute consistency and performance, core transactional calculations, stock depletion rules, warning telemetry, audit histories, and cost recalculations are implemented natively within the database layer. This report documents the architecture, database constraints, stored procedures, triggers, view indices, UI layouts, and test scenarios.
+            </p>
+
+            <h2 style="margin-top: 10px;">1.2 Introduction & Problem Statement</h2>
+            <p>
+                Supermarket operations rely on real-time data integration. The primary challenges addressed by this project include:
+            </p>
+            <ul>
+                <li><strong>Race Conditions on Checkout:</strong> Multiple cashiers scanning the same product simultaneously can cause inventory "overselling" if stock level checks are executed solely in the application code without ACID locking mechanisms.</li>
+                <li><strong>Historical Price Corruption:</strong> Modifying a product's retail price should never alter historical sales data. Invoices must freeze the price of the item at the exact timestamp of checkout.</li>
+                <li><strong>Dynamic Supply Cost Shifts:</strong> Restocking products from suppliers occurs at varying costs. Inventory systems must calculate the <em>Weighted Average Cost</em> on restocking so that margins remain accurate.</li>
+                <li><strong>System Audit Trailing:</strong> Administrative requirements demand a tamper-evident, comprehensive history of data mutations (inserts, updates, deletes) in core tables, identifying who changed what data and when.</li>
+            </ul>
+            <p>
+                ESMS solves these challenges by combining a desktop-based JavaFX frontend with database-side constraints, procedures, and automatic trigger systems.
+            </p>
+        </div>
+        <div class="page-footer">
+            <span>Institute Of Computing</span>
+        </div>
+    </div>
+
+    <!-- ================= PAGE 3: OBJECTIVES & TECH STACK ================= -->
+    <div class="page">
+        <div class="page-header">
+            <span class="project-title">Enterprise Supermarket Management System (ESMS)</span>
+            <span>Page 3 of 9</span>
+        </div>
+        <div class="page-content">
+            <h1>2. Project Objectives & Technical Stack</h1>
+            
+            <div style="display: flex; gap: 15px;">
+                <div style="width: 50%;">
+                    <h2 style="font-size: 11pt; margin-bottom: 5px;">2.1 Core System Objectives</h2>
+                    <ul style="font-size: 9pt; padding-left: 15px; margin-bottom: 5px;">
+                        <li><strong>Transactional Integrity:</strong> Run cart checkouts inside database-level transaction blocks to modify sales tables atomically.</li>
+                        <li><strong>Business Logic Automation:</strong> Automate low-stock alerts and depletion rules using database-native triggers.</li>
+                        <li><strong>Data Integrity Constraints:</strong> Limit invalid values (negative stock, retail price &lt; cost price) using strict DB constraints.</li>
+                        <li><strong>Security &amp; Auditing:</strong> Hash user credentials with BCrypt and capture row changes inside JSON logs.</li>
+                    </ul>
+                </div>
+                <div style="width: 50%;">
+                    <h2 style="font-size: 11pt; margin-bottom: 5px;">2.2 System Setup &amp; Execution Guide</h2>
+                    <ol style="font-size: 8.5pt; padding-left: 15px; margin-bottom: 5px; color: #4a5568;">
+                        <li><strong>DB Initialization:</strong> Seed schema on SQL Server:
+                            <code style="display: block; font-size: 7.5pt; background:#f7fafc; padding: 2px 4px; border: 1px solid #cbd5e0; margin-top:2px; color:#2d3748; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">sqlcmd -S .\SQLEXPRESS -E -C -i src/main/resources/database/setup.sql</code>
+                        </li>
+                        <li><strong>Configuration:</strong> Set links in <code style="font-size:7.5pt;">db.properties</code>.</li>
+                        <li><strong>Execution:</strong> Compile and run GUI:
+                            <code style="display: block; font-size: 7.5pt; background:#f7fafc; padding: 2px 4px; border: 1px solid #cbd5e0; margin-top:2px; color:#2d3748;">mvn clean compile &amp;&amp; mvn javafx:run</code>
+                        </li>
+                        <li><strong>Git Clean Rules:</strong> A standard <a href="file:///c:/Users/User/Desktop/supermarket/.gitignore" style="color:#00adb5; font-weight:600; text-decoration:none;">.gitignore</a> file is defined to exclude build directories like `/target/`.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <h2 style="margin-top: 10px; font-size: 11pt;">2.3 Technical Stack Overview</h2>
+            <table style="font-size: 8.5pt; margin-bottom: 0;">
+                <thead>
+                    <tr>
+                        <th style="width: 25%; padding: 4px 8px;">Layer / Component</th>
+                        <th style="width: 35%; padding: 4px 8px;">Technology Selected</th>
+                        <th style="width: 40%; padding: 4px 8px;">Purpose &amp; Application Details</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="padding: 4px 8px;"><strong>User Interface (UI)</strong></td>
+                        <td style="padding: 4px 8px;">JavaFX 21, FXML, CSS</td>
+                        <td style="padding: 4px 8px;">FXML templates styled using a high-end enterprise CSS Dark Theme.</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 4px 8px;"><strong>Programming Language</strong></td>
+                        <td style="padding: 4px 8px;">Java 21 (LTS)</td>
+                        <td style="padding: 4px 8px;">Utilizes modern object encapsulation, and try-with-resources blocks.</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 4px 8px;"><strong>Database Engine</strong></td>
+                        <td style="padding: 4px 8px;">Microsoft SQL Server 2016+</td>
+                        <td style="padding: 4px 8px;">Runs transactional scripts, triggers, procedures, views, and functions.</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 4px 8px;"><strong>Driver &amp; Pooling</strong></td>
+                        <td style="padding: 4px 8px;">Microsoft JDBC, HikariCP 5.1.0</td>
+                        <td style="padding: 4px 8px;">Maintains dynamic database connections utilizing Native Auth security.</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 4px 8px;"><strong>Build Management</strong></td>
+                        <td style="padding: 4px 8px;">Apache Maven 3.9+</td>
+                        <td style="padding: 4px 8px;">Coordinates compiler dependencies, fat-jar packaging, and .exe wrappers.</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 4px 8px;"><strong>Security &amp; Hash</strong></td>
+                        <td style="padding: 4px 8px;">BCrypt (jbcrypt 0.4)</td>
+                        <td style="padding: 4px 8px;">Ensures secure, salted password hashing inside database credentials.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="page-footer">
+            <span>Institute Of Computing</span>
+        </div>
+    </div>
+
+    <!-- ================= PAGE 4: SYSTEM ARCHITECTURE & MODULES ================= -->
+    <div class="page">
+        <div class="page-header">
+            <span class="project-title">Enterprise Supermarket Management System (ESMS)</span>
+            <span>Page 4 of 9</span>
+        </div>
+        <div class="page-content">
+            <h1>3. System Architecture & Modules</h1>
+            
+            <h2>3.1 System Architecture Flow</h2>
+            <p>
+                ESMS uses a layered 3-Tier architecture. The presentation views interact with controllers, which call decoupled DAO classes. The DAOs execute database queries through the HikariCP connection pool.
+            </p>
+            
+            <div class="diagram-container">
+                <svg width="100%" height="180" viewBox="0 0 760 180" style="background:#ffffff; font-family:'Inter',sans-serif;">
+                    <!-- UI Layer -->
+                    <rect x="10" y="45" width="160" height="90" rx="6" fill="#ebf8ff" stroke="#2b6cb0" stroke-width="2"/>
+                    <text x="90" y="75" text-anchor="middle" font-weight="700" fill="#2b6cb0" font-size="11px">Presentation Layer</text>
+                    <text x="90" y="95" text-anchor="middle" fill="#4a5568" font-size="10px">JavaFX Views (.FXML)</text>
+                    <text x="90" y="112" text-anchor="middle" fill="#718096" font-size="9px">dark_theme.css Styles</text>
+
+                    <!-- Arrow -->
+                    <path d="M 170 90 L 195 90" fill="none" stroke="#a0aec0" stroke-width="2" marker-end="url(#arrow)"/>
+
+                    <!-- Controller & Logic Layer -->
+                    <rect x="200" y="45" width="160" height="90" rx="6" fill="#e6fffa" stroke="#319795" stroke-width="2"/>
+                    <text x="280" y="75" text-anchor="middle" font-weight="700" fill="#319795" font-size="11px">Application Logic</text>
+                    <text x="280" y="95" text-anchor="middle" fill="#4a5568" font-size="10px">Java FX Controllers</text>
+                    <text x="280" y="112" text-anchor="middle" fill="#718096" font-size="9px">SessionContext / Utilities</text>
+
+                    <!-- Arrow -->
+                    <path d="M 360 90 L 385 90" fill="none" stroke="#a0aec0" stroke-width="2" marker-end="url(#arrow)"/>
+
+                    <!-- DAO Layer -->
+                    <rect x="390" y="45" width="160" height="90" rx="6" fill="#faf5ff" stroke="#805ad5" stroke-width="2"/>
+                    <text x="470" y="75" text-anchor="middle" font-weight="700" fill="#805ad5" font-size="11px">Data Access (DAO)</text>
+                    <text x="470" y="95" text-anchor="middle" fill="#4a5568" font-size="10px">Decoupled Interfaces</text>
+                    <text x="470" y="112" text-anchor="middle" fill="#718096" font-size="9px">HikariCP Connection Pool</text>
+
+                    <!-- Arrow -->
+                    <path d="M 550 90 L 575 90" fill="none" stroke="#a0aec0" stroke-width="2" marker-end="url(#arrow)"/>
+
+                    <!-- Database Layer -->
+                    <rect x="580" y="20" width="170" height="140" rx="6" fill="#fffaf0" stroke="#dd6b20" stroke-width="2"/>
+                    <text x="665" y="45" text-anchor="middle" font-weight="700" fill="#dd6b20" font-size="11px">MS SQL Server DBMS</text>
+                    <text x="665" y="68" text-anchor="middle" fill="#4a5568" font-size="9.5px">Normalized SQL Tables</text>
+                    <text x="665" y="88" text-anchor="middle" fill="#4a5568" font-size="9.5px">Stored Procs & Views</text>
+                    <text x="665" y="108" text-anchor="middle" fill="#4a5568" font-size="9.5px">Automated Triggers</text>
+                    <text x="665" y="128" text-anchor="middle" fill="#718096" font-size="9px">Sales Ledger Aggregations</text>
+                    
+                    <!-- Arrow definitions -->
+                    <defs>
+                        <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <path d="M 0 0 L 10 5 L 0 10 z" fill="#a0aec0" />
+                        </marker>
+                    </defs>
+                </svg>
+            </div>
+
+            <h2>3.2 Core System Modules</h2>
+            <p>
+                The system features six main modules that drive daily supermarket operations:
+            </p>
+            <ul>
+                <li><strong>Authentication & Drawer Initialization:</strong> Verifies logins using BCrypt. When cashiers log in, they must declare their opening cash drawer float to initialize a Shift Session.</li>
+                <li><strong>POS Invoicing Terminal:</strong> Supports SKU scans, loyalty program lookup, cart subtotals, tax (10% VAT), discounts, cash payment reconciliations, and receipt printing.</li>
+                <li><strong>Inventory Registry & Stock Management:</strong> Supports CRUD actions on products, brands, categories, and minimum threshold levels. Generates warning feeds via views.</li>
+                <li><strong>Supplier Restocking (Purchase Orders):</strong> Coordinates restock lists. When a PO is received, a stored procedure triggers the weighted cost averaging adjustments.</li>
+                <li><strong>Audit Logs & Security Trails:</strong> Automatically captures database modifications (insert, update, delete) and logs the old vs new values as JSON records.</li>
+            </ul>
+        </div>
+        <div class="page-footer">
+            <span>Institute Of Computing</span>
+        </div>
+    </div>
+
+    <!-- ================= PAGE 5: USER ROLES & NORMALIZATION ================= -->
+    <div class="page">
+        <div class="page-header">
+            <span class="project-title">Enterprise Supermarket Management System (ESMS)</span>
+            <span>Page 5 of 9</span>
+        </div>
+        <div class="page-content">
+            <h1>4. User Roles, Permissions & Normalization</h1>
+            
+            <h2>4.1 User Roles and Permissions</h2>
+            <p>
+                Security boundaries are enforced at the database level by joining users to roles and restricting available controllers inside the JavaFX application Shell.
+            </p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 20%">Role Name</th>
+                        <th style="width: 45%">Accessible Panels / Operations</th>
+                        <th style="width: 35%">Operational Responsibility</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong><span class="badge badge-primary">ADMIN</span></strong></td>
+                        <td>All panels (Dashboard, Checkout, Inventory, Suppliers, Financial Settlements, Audit Logs)</td>
+                        <td>Full system configuration, reporting, audit trail inspection, and cashier user management.</td>
+                    </tr>
+                    <tr>
+                        <td><strong><span class="badge badge-secondary">INVENTORY</span></strong></td>
+                        <td>Dashboard, Products & Stock, Supplier Restocks (Cannot access POS Cart Checkout)</td>
+                        <td>Maintains catalog items, submits supplier POs, registers shipments, updates stock parameters.</td>
+                    </tr>
+                    <tr>
+                        <td><strong><span class="badge badge-danger">CASHIER</span></strong></td>
+                        <td>POS Cart Checkout, Drawer Shift Opening & End (Blocked from Inventory, Suppliers, Audit Logs)</td>
+                        <td>Handles sales checkout, barcode scans, processes cash/card payments, customer loyalty signups.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2 style="margin-top: 15px;">4.2 Database Normalization Analysis</h2>
+            <p>
+                To eliminate data redundancy and prevent operational anomalies, the database schema is designed according to normal form criteria:
+            </p>
+            <ul>
+                <li><strong>First Normal Form (1NF):</strong> All attributes have atomic values, and each record is identified by a unique primary key. Junction tables (e.g. `dbo.UserRoles`, `dbo.SaleItems`) are utilized to eliminate repeating groups.</li>
+                <li><strong>Second Normal Form (2NF):</strong> The schema satisfies 1NF, and all non-key columns are fully dependent on the primary key. In `dbo.SaleItems` (composite key: `SaleID`, `ProductID`), columns like `RetailPrice` and `Quantity` depend on both keys, representing transaction history.</li>
+                <li><strong>Third Normal Form (3NF):</strong> The schema satisfies 2NF, and no transitive dependencies exist. Columns in `dbo.Products` do not contain supplier email details directly. Instead, `Products` refers to a `SupplierID` foreign key, which maps to `dbo.Suppliers` where supplier metadata is maintained. Similarly, product category text is stored in `dbo.Categories`, and brand text is stored in `dbo.Brands`.</li>
+            </ul>
+        </div>
+        <div class="page-footer">
+            <span>Institute Of Computing</span>
+        </div>
+    </div>
+
+    <!-- ================= PAGE 6: DATABASE DESIGN - ERD ================= -->
+    <div class="page">
+        <div class="page-header">
+            <span class="project-title">Enterprise Supermarket Management System (ESMS)</span>
+            <span>Page 6 of 9</span>
+        </div>
+        <div class="page-content">
+            <h1>5. Database Design - Entity Relationship Diagram</h1>
+            <p>
+                The entity-relationship diagram below maps out the table links. Primary keys (PK) and Foreign Keys (FK) are documented, along with cardinalities representing retail relationships.
+            </p>
+            
+            <div class="diagram-container" style="flex-grow: 1; padding: 2px;">
+                <svg width="100%" height="580" viewBox="0 0 760 580" style="background:#ffffff; font-family:'Inter',sans-serif;">
+                    <!-- SECTION LABELS -->
+                    <rect x="10" y="10" width="130" height="22" rx="3" fill="#ebf8ff" stroke="#cbd5e0"/>
+                    <text x="75" y="25" text-anchor="middle" font-size="9px" font-weight="700" fill="#2b6cb0">AUTHENTICATION</text>
+                    
+                    <rect x="250" y="10" width="120" height="22" rx="3" fill="#e6fffa" stroke="#cbd5e0"/>
+                    <text x="310" y="25" text-anchor="middle" font-size="9px" font-weight="700" fill="#319795">INVENTORY</text>
+                    
+                    <rect x="520" y="10" width="120" height="22" rx="3" fill="#fff5f5" stroke="#cbd5e0"/>
+                    <text x="580" y="25" text-anchor="middle" font-size="9px" font-weight="700" fill="#c53030">SALES & POS</text>
+
+                    <!-- AUTH TABLES -->
+                    <!-- Roles -->
+                    <rect x="10" y="45" width="100" height="65" rx="4" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.5"/>
+                    <path d="M 10 63 L 110 63" stroke="#2b6cb0" stroke-width="1.5"/>
+                    <text x="60" y="57" text-anchor="middle" font-size="9.5px" font-weight="700" fill="#2b6cb0">Roles</text>
+                    <text x="15" y="75" font-size="8px" font-weight="600">RoleID (PK)</text>
+                    <text x="15" y="90" font-size="8px">RoleName</text>
+
+                    <!-- UserRoles -->
+                    <rect x="10" y="130" width="100" height="70" rx="4" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.5"/>
+                    <path d="M 10 148 L 110 148" stroke="#2b6cb0" stroke-width="1.5"/>
+                    <text x="60" y="142" text-anchor="middle" font-size="9.5px" font-weight="700" fill="#2b6cb0">UserRoles</text>
+                    <text x="15" y="160" font-size="8px" font-weight="600">UserID (PK, FK)</text>
+                    <text x="15" y="175" font-size="8px" font-weight="600">RoleID (PK, FK)</text>
+
+                    <!-- Users -->
+                    <rect x="130" y="45" width="105" height="105" rx="4" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.5"/>
+                    <path d="M 130 63 L 235 63" stroke="#2b6cb0" stroke-width="1.5"/>
+                    <text x="182" y="57" text-anchor="middle" font-size="9.5px" font-weight="700" fill="#2b6cb0">Users</text>
+                    <text x="135" y="75" font-size="8px" font-weight="600">UserID (PK)</text>
+                    <text x="135" y="90" font-size="8px">Username</text>
+                    <text x="135" y="105" font-size="8px">PasswordHash</text>
+                    <text x="135" y="120" font-size="8px">FullName</text>
+                    <text x="135" y="135" font-size="8px">IsActive</text>
+
+                    <!-- ShiftSessions -->
+                    <rect x="130" y="170" width="105" height="100" rx="4" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.5"/>
+                    <path d="M 130 188 L 235 188" stroke="#2b6cb0" stroke-width="1.5"/>
+                    <text x="182" y="182" text-anchor="middle" font-size="9.5px" font-weight="700" fill="#2b6cb0">ShiftSessions</text>
+                    <text x="135" y="200" font-size="8px" font-weight="600">ShiftID (PK)</text>
+                    <text x="135" y="215" font-size="8px">UserID (FK)</text>
+                    <text x="135" y="230" font-size="8px">OpeningCash</text>
+                    <text x="135" y="245" font-size="8px">ClosingCash</text>
+                    <text x="135" y="260" font-size="8px">Status</text>
+
+                    <!-- INVENTORY TABLES -->
+                    <!-- Categories -->
+                    <rect x="250" y="45" width="100" height="65" rx="4" fill="#ffffff" stroke="#319795" stroke-width="1.5"/>
+                    <path d="M 250 63 L 350 63" stroke="#319795" stroke-width="1.5"/>
+                    <text x="300" y="57" text-anchor="middle" font-size="9.5px" font-weight="700" fill="#319795">Categories</text>
+                    <text x="255" y="75" font-size="8px" font-weight="600">CategoryID (PK)</text>
+                    <text x="255" y="90" font-size="8px">CategoryName</text>
+
+                    <!-- Brands -->
+                    <rect x="250" y="130" width="100" height="65" rx="4" fill="#ffffff" stroke="#319795" stroke-width="1.5"/>
+                    <path d="M 250 148 L 350 148" stroke="#319795" stroke-width="1.5"/>
+                    <text x="300" y="142" text-anchor="middle" font-size="9.5px" font-weight="700" fill="#319795">Brands</text>
+                    <text x="255" y="160" font-size="8px" font-weight="600">BrandID (PK)</text>
+                    <text x="255" y="175" font-size="8px">BrandName</text>
+
+                    <!-- Suppliers -->
+                    <rect x="250" y="215" width="100" height="90" rx="4" fill="#ffffff" stroke="#319795" stroke-width="1.5"/>
+                    <path d="M 250 233 L 350 233" stroke="#319795" stroke-width="1.5"/>
+                    <text x="300" y="227" text-anchor="middle" font-size="9.5px" font-weight="700" fill="#319795">Suppliers</text>
+                    <text x="255" y="245" font-size="8px" font-weight="600">SupplierID (PK)</text>
+                    <text x="255" y="260" font-size="8px">CompanyName</text>
+                    <text x="255" y="275" font-size="8px">ContactPerson</text>
+                    <text x="255" y="290" font-size="8px">Phone</text>
+
+                    <!-- Products -->
+                    <rect x="375" y="70" width="120" height="190" rx="4" fill="#ffffff" stroke="#319795" stroke-width="1.5"/>
+                    <path d="M 375 88 L 495 88" stroke="#319795" stroke-width="1.5"/>
+                    <text x="435" y="82" text-anchor="middle" font-size="9.5px" font-weight="700" fill="#319795">Products</text>
+                    <text x="380" y="100" font-size="8px" font-weight="600">ProductID (PK)</text>
+                    <text x="380" y="115" font-size="8px">SKU (UK)</text>
+                    <text x="380" y="130" font-size="8px">ProductName</text>
+                    <text x="380" y="145" font-size="8px">CategoryID (FK)</text>
+                    <text x="380" y="160" font-size="8px">BrandID (FK)</text>
+                    <text x="380" y="175" font-size="8px">SupplierID (FK)</text>
+                    <text x="380" y="190" font-size="8px">CostPrice</text>
+                    <text x="380" y="205" font-size="8px">RetailPrice</text>
+                    <text x="380" y="220" font-size="8px">StockQuantity</text>
+                    <text x="380" y="235" font-size="8px">MinimumStockLevel</text>
+                    <text x="380" y="250" font-size="8px">ExpiryDate</text>
+
+                    <!-- SALES & POS TABLES -->
+                    <!-- LoyaltyCustomers -->
+                    <rect x="520" y="45" width="110" height="75" rx="4" fill="#ffffff" stroke="#c53030" stroke-width="1.5"/>
+                    <path d="M 520 63 L 630 63" stroke="#c53030" stroke-width="1.5"/>
+                    <text x="575" y="57" text-anchor="middle" font-size="9.5px" font-weight="700" fill="#c53030">LoyaltyCustomers</text>
+                    <text x="525" y="75" font-size="8px" font-weight="600">CustomerID (PK)</text>
+                    <text x="525" y="90" font-size="8px">FullName</text>
+                    <text x="525" y="105" font-size="8px">Phone (UK)</text>
+
+                    <!-- Sales -->
+                    <rect x="645" y="45" width="105" height="135" rx="4" fill="#ffffff" stroke="#c53030" stroke-width="1.5"/>
+                    <path d="M 645 63 L 750 63" stroke="#c53030" stroke-width="1.5"/>
+                    <text x="697" y="57" text-anchor="middle" font-size="9.5px" font-weight="700" fill="#c53030">Sales</text>
+                    <text x="650" y="75" font-size="8px" font-weight="600">SaleID (PK)</text>
+                    <text x="650" y="90" font-size="8px">InvoiceNumber</text>
+                    <text x="650" y="105" font-size="8px">UserID (FK)</text>
+                    <text x="650" y="120" font-size="8px">CustomerID (FK)</text>
+                    <text x="650" y="135" font-size="8px">SaleDate</text>
+                    <text x="650" y="150" font-size="8px">NetAmount</text>
+                    <text x="650" y="165" font-size="8px">PaymentMethod</text>
+
+                    <!-- SaleItems -->
+                    <rect x="520" y="145" width="110" height="90" rx="4" fill="#ffffff" stroke="#c53030" stroke-width="1.5"/>
+                    <path d="M 520 163 L 630 163" stroke="#c53030" stroke-width="1.5"/>
+                    <text x="575" y="157" text-anchor="middle" font-size="9.5px" font-weight="700" fill="#c53030">SaleItems</text>
+                    <text x="525" y="175" font-size="8px" font-weight="600">SaleID (PK, FK)</text>
+                    <text x="525" y="190" font-size="8px" font-weight="600">ProductID (PK, FK)</text>
+                    <text x="525" y="205" font-size="8px">Quantity</text>
+                    <text x="525" y="220" font-size="8px">RetailPrice</text>
+
+                    <!-- Payments -->
+                    <rect x="645" y="200" width="105" height="75" rx="4" fill="#ffffff" stroke="#c53030" stroke-width="1.5"/>
+                    <path d="M 645 218 L 750 218" stroke="#c53030" stroke-width="1.5"/>
+                    <text x="697" y="212" text-anchor="middle" font-size="9.5px" font-weight="700" fill="#c53030">Payments</text>
+                    <text x="650" y="230" font-size="8px" font-weight="600">PaymentID (PK)</text>
+                    <text x="650" y="245" font-size="8px">SaleID (FK)</text>
+                    <text x="650" y="260" font-size="8px">AmountPaid</text>
+
+                    <!-- PURCHASING SYSTEM -->
+                    <!-- Purchases -->
+                    <rect x="250" y="340" width="115" height="90" rx="4" fill="#ffffff" stroke="#805ad5" stroke-width="1.5"/>
+                    <path d="M 250 358 L 365 358" stroke="#805ad5" stroke-width="1.5"/>
+                    <text x="307" y="352" text-anchor="middle" font-size="9.5px" font-weight="700" fill="#805ad5">Purchases</text>
+                    <text x="255" y="370" font-size="8px" font-weight="600">PurchaseID (PK)</text>
+                    <text x="255" y="385" font-size="8px">SupplierID (FK)</text>
+                    <text x="255" y="400" font-size="8px">OrderDate</text>
+                    <text x="255" y="415" font-size="8px">Status</text>
+
+                    <!-- PurchaseItems -->
+                    <rect x="390" y="340" width="115" height="90" rx="4" fill="#ffffff" stroke="#805ad5" stroke-width="1.5"/>
+                    <path d="M 390 358 L 505 358" stroke="#805ad5" stroke-width="1.5"/>
+                    <text x="447" y="352" text-anchor="middle" font-size="9.5px" font-weight="700" fill="#805ad5">PurchaseItems</text>
+                    <text x="395" y="370" font-size="8px" font-weight="600">PurchaseID (PK, FK)</text>
+                    <text x="395" y="385" font-size="8px" font-weight="600">ProductID (PK, FK)</text>
+                    <text x="395" y="400" font-size="8px">Quantity</text>
+                    <text x="395" y="415" font-size="8px">CostPrice</text>
+
+                    <!-- METRICS AND SYSTEM TABLES -->
+                    <!-- SystemAlerts -->
+                    <rect x="520" y="340" width="110" height="90" rx="4" fill="#ffffff" stroke="#718096" stroke-width="1.5"/>
+                    <path d="M 520 358 L 630 358" stroke="#718096" stroke-width="1.5"/>
+                    <text x="575" y="352" text-anchor="middle" font-size="9.5px" font-weight="700" fill="#718096">SystemAlerts</text>
+                    <text x="525" y="370" font-size="8px" font-weight="600">AlertID (PK)</text>
+                    <text x="525" y="385" font-size="8px">AlertType</text>
+                    <text x="525" y="400" font-size="8px">AlertMessage</text>
+                    <text x="525" y="415" font-size="8px">IsRead</text>
+
+                    <!-- AuditLogs -->
+                    <rect x="645" y="340" width="105" height="120" rx="4" fill="#ffffff" stroke="#718096" stroke-width="1.5"/>
+                    <path d="M 645 358 L 750 358" stroke="#718096" stroke-width="1.5"/>
+                    <text x="697" y="352" text-anchor="middle" font-size="9.5px" font-weight="700" fill="#718096">AuditLogs</text>
+                    <text x="650" y="370" font-size="8px" font-weight="600">LogID (PK)</text>
+                    <text x="650" y="385" font-size="8px">ActionType</text>
+                    <text x="650" y="400" font-size="8px">TargetTable</text>
+                    <text x="650" y="415" font-size="8px">ExecutedBy</text>
+                    <text x="650" y="430" font-size="8px">OldValue</text>
+                    <text x="650" y="445" font-size="8px">NewValue</text>
+
+                    <!-- SalesAnalyticsLedger -->
+                    <rect x="520" y="450" width="130" height="90" rx="4" fill="#ffffff" stroke="#718096" stroke-width="1.5"/>
+                    <path d="M 520 468 L 650 468" stroke="#718096" stroke-width="1.5"/>
+                    <text x="585" y="462" text-anchor="middle" font-size="9.5px" font-weight="700" fill="#718096">SalesAnalyticsLedger</text>
+                    <text x="525" y="480" font-size="8px" font-weight="600">LedgerDate (PK)</text>
+                    <text x="525" y="495" font-size="8px">Revenue</text>
+                    <text x="525" y="510" font-size="8px">Cost</text>
+                    <text x="525" y="525" font-size="8px">Profit</text>
+
+                    <!-- CARDINALITY CONNECTING LINES (SVG) -->
+                    <!-- Users to UserRoles (1 to M) -->
+                    <path d="M 130 90 L 110 150" fill="none" stroke="#2b6cb0" stroke-width="1" stroke-dasharray="2,2"/>
+                    <!-- Roles to UserRoles (1 to M) -->
+                    <path d="M 60 110 L 60 130" fill="none" stroke="#2b6cb0" stroke-width="1"/>
+                    <!-- Users to ShiftSessions (1 to M) -->
+                    <path d="M 182 150 L 182 170" fill="none" stroke="#2b6cb0" stroke-width="1"/>
+                    
+                    <!-- Categories to Products (1 to M) -->
+                    <path d="M 350 78 L 375 100" fill="none" stroke="#319795" stroke-width="1"/>
+                    <!-- Brands to Products (1 to M) -->
+                    <path d="M 350 162 L 375 162" fill="none" stroke="#319795" stroke-width="1"/>
+                    <!-- Suppliers to Products (1 to M) -->
+                    <path d="M 350 260 L 375 220" fill="none" stroke="#319795" stroke-width="1"/>
+
+                    <!-- Products to SaleItems (1 to M) -->
+                    <path d="M 495 180 L 520 180" fill="none" stroke="#319795" stroke-width="1"/>
+                    <!-- Sales to SaleItems (1 to M) -->
+                    <path d="M 645 110 L 630 155" fill="none" stroke="#c53030" stroke-width="1"/>
+                    <!-- Users to Sales (1 to M) -->
+                    <path d="M 235 90 C 235 90, 500 200, 645 130" fill="none" stroke="#a0aec0" stroke-width="1" stroke-opacity="0.3"/>
+                    <!-- LoyaltyCustomers to Sales (1 to M) -->
+                    <path d="M 630 80 L 645 80" fill="none" stroke="#c53030" stroke-width="1"/>
+                    <!-- Sales to Payments (1 to M) -->
+                    <path d="M 697 180 L 697 200" fill="none" stroke="#c53030" stroke-width="1"/>
+
+                    <!-- Suppliers to Purchases (1 to M) -->
+                    <path d="M 300 305 L 300 340" fill="none" stroke="#805ad5" stroke-width="1"/>
+                    <!-- Purchases to PurchaseItems (1 to M) -->
+                    <path d="M 365 385 L 390 385" fill="none" stroke="#805ad5" stroke-width="1"/>
+                    <!-- Products to PurchaseItems (1 to M) -->
+                    <path d="M 435 260 L 435 340" fill="none" stroke="#805ad5" stroke-width="1"/>
+                </svg>
+            </div>
+        </div>
+        <div class="page-footer">
+            <span>Institute Of Computing</span>
+        </div>
+    </div>
+
+    <!-- ================= PAGE 7: DATABASE SCHEMA DETAILS ================= -->
+    <div class="page">
+        <div class="page-header">
+            <span class="project-title">Enterprise Supermarket Management System (ESMS)</span>
+            <span>Page 7 of 9</span>
+        </div>
+        <div class="page-content">
+            <h1>6. Database Schema Details & System Triggers</h1>
+            
+            <h2>6.1 Key Database Tables Summary</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 22%">Table Name</th>
+                        <th style="width: 25%">Keys / Constraints</th>
+                        <th style="width: 53%">Data Dictionary & Purpose</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>dbo.Products</strong></td>
+                        <td>`ProductID` (PK)<br>`SKU` (Unique)<br>`CK_Price_Check`</td>
+                        <td>Maintains catalog details. The check constraint `CK_Price_Check` guarantees that `RetailPrice >= CostPrice`, preventing margins from falling.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>dbo.SaleItems</strong></td>
+                        <td>`(SaleID, ProductID)` (PK)<br>`ProductID` (FK)</td>
+                        <td>Captures invoice line details. By duplicate storing the unit cost and retail rate at sale time, financial history remains unaffected by future updates.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>dbo.ShiftSessions</strong></td>
+                        <td>`ShiftID` (PK)<br>`UserID` (FK)</td>
+                        <td>Enforces register accountability. Tracks opening cash, closing cash, and register statuses ('OPEN', 'CLOSED').</td>
+                    </tr>
+                    <tr>
+                        <td><strong>dbo.AuditLogs</strong></td>
+                        <td>`LogID` (PK)</td>
+                        <td>Tracks change trails. Saves XML/JSON representations of updated rows (`OldValue`, `NewValue`) for auditing.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>6.2 Stored Procedures & Business Logic</h2>
+            <ul>
+                <li><strong>dbo.sp_CreateSaleHeader:</strong> Runs in POS checkout transaction context. Initializes invoice details, generates the invoice ID, and updates the Daily Analytics Ledger statistics.</li>
+                <li><strong>dbo.sp_ReceivePurchaseOrder:</strong> Executed upon supplier stock arrival. Implements a cursor-driven loop to apply the <strong>Weighted Average Cost</strong> formula:
+                    <div style="text-align: center; margin: 5px 0; font-family:'JetBrains Mono'; font-size:9pt;">
+                        Cost_New = ((Qty_Old * Cost_Old) + (Qty_Add * Cost_Add)) / (Qty_Old + Qty_Add)
+                    </div>
+                    Increases stock, updates costs, and updates retail price if cost exceeds retail.
+                </li>
+            </ul>
+
+            <h2>6.3 Automated Database Triggers</h2>
+            <ul>
+                <li><strong>dbo.trg_ReduceStockOnSale:</strong> Automatically fires `AFTER INSERT` on `dbo.SaleItems`. Decreases product inventory (`StockQuantity`) in accordance with the quantities purchased.</li>
+                <li><strong>dbo.trg_LowStockAlert:</strong> Fires `AFTER UPDATE` on `dbo.Products`. Logs a warning to `dbo.SystemAlerts` whenever inventory levels drop below a designated `MinimumStockLevel`.</li>
+                <li><strong>dbo.trg_AuditProducts / trg_AuditUsers:</strong> Fires on mutations. Automatically converts rows to JSON and saves them to `dbo.AuditLogs` to prevent data tampering.</li>
+            </ul>
+        </div>
+        <div class="page-footer">
+            <span>Institute Of Computing</span>
+        </div>
+    </div>
+
+    <!-- ================= PAGE 8: SYSTEM DIAGRAMS ================= -->
+    <div class="page">
+        <div class="page-header">
+            <span class="project-title">Enterprise Supermarket Management System (ESMS)</span>
+            <span>Page 8 of 9</span>
+        </div>
+        <div class="page-content">
+            <h1>7. System Diagram (Use Case & Class Layout)</h1>
+            
+            <h2>7.1 Use Case Diagram</h2>
+            <div class="diagram-container">
+                <svg width="100%" height="200" viewBox="0 0 760 200" style="background:#ffffff; font-family:'Inter',sans-serif;">
+                    <!-- Actors -->
+                    <!-- Cashier -->
+                    <circle cx="50" cy="85" r="12" fill="#fff" stroke="#cbd5e0" stroke-width="2"/>
+                    <line x1="50" y1="97" x2="50" y2="135" stroke="#cbd5e0" stroke-width="2"/>
+                    <line x1="30" y1="110" x2="70" y2="110" stroke="#cbd5e0" stroke-width="2"/>
+                    <line x1="50" y1="135" x2="35" y2="165" stroke="#cbd5e0" stroke-width="2"/>
+                    <line x1="50" y1="135" x2="65" y2="165" stroke="#cbd5e0" stroke-width="2"/>
+                    <text x="50" y="185" text-anchor="middle" font-size="9.5px" font-weight="700">Cashier</text>
+
+                    <!-- Admin -->
+                    <circle cx="710" cy="85" r="12" fill="#fff" stroke="#cbd5e0" stroke-width="2"/>
+                    <line x1="710" y1="97" x2="710" y2="135" stroke="#cbd5e0" stroke-width="2"/>
+                    <line x1="690" y1="110" x2="730" y2="110" stroke="#cbd5e0" stroke-width="2"/>
+                    <line x1="710" y1="135" x2="695" y2="165" stroke="#cbd5e0" stroke-width="2"/>
+                    <line x1="710" y1="135" x2="725" y2="165" stroke="#cbd5e0" stroke-width="2"/>
+                    <text x="710" y="185" text-anchor="middle" font-size="9.5px" font-weight="700">Administrator</text>
+
+                    <!-- System Use Cases Boundary -->
+                    <rect x="120" y="10" width="520" height="180" rx="6" fill="none" stroke="#cbd5e0" stroke-dasharray="3,3"/>
+                    <text x="380" y="25" text-anchor="middle" font-size="9px" font-weight="600" fill="#a0aec0">ESMS SYSTEM BOUNDARY</text>
+
+                    <!-- Use cases (Ovals) -->
+                    <!-- UC 1: Authenticate -->
+                    <ellipse cx="230" cy="50" rx="65" ry="18" fill="#ebf8ff" stroke="#2b6cb0"/>
+                    <text x="230" y="53" text-anchor="middle" font-size="8.5px" font-weight="600" fill="#2b6cb0">Authenticate User</text>
+
+                    <!-- UC 2: Shift Drawer -->
+                    <ellipse cx="230" cy="110" rx="65" ry="18" fill="#ebf8ff" stroke="#2b6cb0"/>
+                    <text x="230" y="113" text-anchor="middle" font-size="8.5px" font-weight="600" fill="#2b6cb0">Manage Shift drawer</text>
+
+                    <!-- UC 3: POS checkout -->
+                    <ellipse cx="230" cy="165" rx="65" ry="18" fill="#ebf8ff" stroke="#2b6cb0"/>
+                    <text x="230" y="168" text-anchor="middle" font-size="8.5px" font-weight="600" fill="#2b6cb0">Sales POS Checkout</text>
+
+                    <!-- UC 4: Restock Goods -->
+                    <ellipse cx="510" cy="50" rx="65" ry="18" fill="#e6fffa" stroke="#319795"/>
+                    <text x="510" y="53" text-anchor="middle" font-size="8.5px" font-weight="600" fill="#319795">Restock Products</text>
+
+                    <!-- UC 5: View Analytics -->
+                    <ellipse cx="510" cy="110" rx="65" ry="18" fill="#faf5ff" stroke="#805ad5"/>
+                    <text x="510" y="113" text-anchor="middle" font-size="8.5px" font-weight="600" fill="#805ad5">View Reports / KPI</text>
+
+                    <!-- UC 6: Audit mutations -->
+                    <ellipse cx="510" cy="165" rx="65" ry="18" fill="#faf5ff" stroke="#805ad5"/>
+                    <text x="510" y="168" text-anchor="middle" font-size="8.5px" font-weight="600" fill="#805ad5">Audit Data mutations</text>
+
+                    <!-- Links -->
+                    <line x1="75" y1="100" x2="165" y2="55" stroke="#718096" stroke-width="1"/>
+                    <line x1="75" y1="120" x2="165" y2="115" stroke="#718096" stroke-width="1"/>
+                    <line x1="75" y1="140" x2="165" y2="160" stroke="#718096" stroke-width="1"/>
+
+                    <line x1="685" y1="100" x2="575" y2="55" stroke="#718096" stroke-width="1"/>
+                    <line x1="685" y1="120" x2="575" y2="115" stroke="#718096" stroke-width="1"/>
+                    <line x1="685" y1="140" x2="575" y2="160" stroke="#718096" stroke-width="1"/>
+                </svg>
+            </div>
+
+            <h2>7.2 Class Diagram Layout</h2>
+            <div class="diagram-container">
+                <svg width="100%" height="200" viewBox="0 0 760 200" style="background:#ffffff; font-family:'Inter',sans-serif;">
+                    <!-- Bootstrap -->
+                    <rect x="10" y="15" width="100" height="60" rx="3" fill="#ffffff" stroke="#4a5568" stroke-width="1.5"/>
+                    <text x="60" y="30" text-anchor="middle" font-size="9px" font-weight="700">App Bootstrap</text>
+                    <text x="15" y="48" font-size="8px">Main.java</text>
+                    <text x="15" y="62" font-size="8px">MainApp.java</text>
+
+                    <!-- View (FXML) -->
+                    <rect x="10" y="110" width="100" height="60" rx="3" fill="#ffffff" stroke="#4a5568" stroke-width="1.5"/>
+                    <text x="60" y="125" text-anchor="middle" font-size="9px" font-weight="700">UI Templates</text>
+                    <text x="15" y="143" font-size="8px">pos.fxml, css/</text>
+                    <text x="15" y="158" font-size="8px">dashboard.fxml</text>
+
+                    <!-- Controller -->
+                    <rect x="155" y="15" width="170" height="155" rx="3" fill="#ffffff" stroke="#319795" stroke-width="1.5"/>
+                    <text x="240" y="30" text-anchor="middle" font-size="9px" font-weight="700" fill="#319795">Controllers (UI Bindings)</text>
+                    <path d="M 155 38 L 325 38" stroke="#319795" stroke-width="1"/>
+                    <text x="160" y="55" font-size="8px">LoginController.java</text>
+                    <text x="160" y="72" font-size="8px">MainShellController.java</text>
+                    <text x="160" y="89" font-size="8px">DashboardController.java</text>
+                    <text x="160" y="106" font-size="8px">POSController.java</text>
+                    <text x="160" y="123" font-size="8px">InventoryController.java</text>
+                    <text x="160" y="140" font-size="8px">ReportsController.java</text>
+
+                    <!-- DAO Layer -->
+                    <rect x="365" y="15" width="180" height="155" rx="3" fill="#ffffff" stroke="#805ad5" stroke-width="1.5"/>
+                    <text x="455" y="30" text-anchor="middle" font-size="9px" font-weight="700" fill="#805ad5">DAO Layer (Persistence)</text>
+                    <path d="M 365 38 L 545 38" stroke="#805ad5" stroke-width="1"/>
+                    <text x="370" y="55" font-size="8px" font-weight="600">UserDAOImpl.java</text>
+                    <text x="370" y="72" font-size="8px" font-weight="600">ProductDAOImpl.java</text>
+                    <text x="370" y="89" font-size="8px" font-weight="600">SaleDAOImpl.java</text>
+                    <text x="370" y="106" font-size="8px" font-weight="600">SupplierDAOImpl.java</text>
+                    <text x="370" y="123" font-size="8px" font-weight="600">ReportDAOImpl.java</text>
+                    <text x="370" y="145" font-size="8px" fill="#718096">Calls ConnectionManager</text>
+
+                    <!-- Entities -->
+                    <rect x="585" y="15" width="160" height="155" rx="3" fill="#ffffff" stroke="#dd6b20" stroke-width="1.5"/>
+                    <text x="665" y="30" text-anchor="middle" font-size="9px" font-weight="700" fill="#dd6b20">Model Entities (POJOs)</text>
+                    <path d="M 585 38 L 745 38" stroke="#dd6b20" stroke-width="1"/>
+                    <text x="590" y="52" font-size="8.5px">User.java, Product.java</text>
+                    <text x="590" y="68" font-size="8.5px">Category.java, Brand.java</text>
+                    <text x="590" y="84" font-size="8.5px">Supplier.java, Sale.java</text>
+                    <text x="590" y="100" font-size="8.5px">SaleItem.java, Purchase.java</text>
+                    <text x="590" y="116" font-size="8.5px">ShiftSession.java, AuditLog.java</text>
+                    <text x="590" y="132" font-size="8.5px">SystemAlert.java</text>
+                    
+                    <!-- Dependency connections -->
+                    <line x1="110" y1="45" x2="155" y2="45" stroke="#718096" stroke-dasharray="2,2"/>
+                    <line x1="325" y1="90" x2="365" y2="90" stroke="#718096" stroke-width="1"/>
+                    <line x1="545" y1="90" x2="585" y2="90" stroke="#718096" stroke-width="1"/>
+                </svg>
+            </div>
+        </div>
+        <div class="page-footer">
+            <span>Institute Of Computing</span>
+        </div>
+    </div>
+
+    <!-- ================= PAGE 9: TESTING & CONCLUSION ================= -->
+    <div class="page">
+        <div class="page-header">
+            <span class="project-title">Enterprise Supermarket Management System (ESMS)</span>
+            <span>Page 9 of 9</span>
+        </div>
+        <div class="page-content">
+            <h1>9. System Testing & Conclusion</h1>
+            
+            <h2>9.1 Structural Database Test Scenarios</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 12%">ID</th>
+                        <th style="width: 25%">Test Case Description</th>
+                        <th style="width: 33%">Input Parameter / Action</th>
+                        <th style="width: 30%">Expected Output Result</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>TC-001</strong></td>
+                        <td>User password verification check</td>
+                        <td>Insert seed password hashed with BCrypt. Check match on correct/incorrect user credentials.</td>
+                        <td>Validation returns TRUE for valid logins, throws access errors for incorrect passwords.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>TC-002</strong></td>
+                        <td>POS cart checkout inventory check</td>
+                        <td>Complete sale for 10 units of Product `SKU-BEV-COKE01`. Check stock quantity levels.</td>
+                        <td>Triggers reduce stock level by exactly 10 units. Ledger statistics update accordingly.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>TC-003</strong></td>
+                        <td>Triggers minimum stock levels</td>
+                        <td>Decrease inventory levels of Product 101 below its minimum threshold parameters.</td>
+                        <td>An alert message is automatically written to the `dbo.SystemAlerts` table.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>TC-004</strong></td>
+                        <td>Supplier restock cost averaging</td>
+                        <td>Receive supplier PO containing 100 units at $1.50 (current stock: 50 units at $1.20).</td>
+                        <td>Average cost changes from $1.20 to $1.40. Database recalculates values dynamically.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>TC-005</strong></td>
+                        <td>Database audit logs tracking</td>
+                        <td>Perform an update query on product prices in `dbo.Products` using the admin account.</td>
+                        <td>A new row in `dbo.AuditLogs` is created, serializing old and new price states as JSON.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>9.2 Project Conclusion</h2>
+            <p>
+                The <strong>Enterprise Supermarket Management System (ESMS)</strong> presents a reliable architecture for retail store workflows. By delegating inventory state transitions, minimum stock warnings, audit tracking, and weighted cost averaging to the database layer (MS SQL Server), the system ensures high transactional consistency. The JavaFX desktop interface provides managers and cashiers with structured access to features.
+            </p>
+            <p>
+                Standardizing relational tables through normalization and indexing critical columns (such as SKU and phone number indices) guarantees fast responses under transaction stress. ESMS demonstrates how software layers can work in tandem with database engines to support concurrent enterprise environments.
+            </p>
+        </div>
+        <div class="page-footer">
+            <span>Institute Of Computing</span>
+        </div>
+    </div>
+
+</body>
+</html>

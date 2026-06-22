@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<ScrollPane fitToHeight="true" fitToWidth="true" style="-fx-background-color: transparent; -fx-border-color: transparent;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.supermarket.erp.controllers.InventoryController">
+   <content>
+      <HBox minWidth="1150.0" spacing="15.0" styleClass="root">
+   <children>
+      <VBox spacing="15.0" HBox.hgrow="ALWAYS">
+         <children>
+            <HBox spacing="10.0">
+               <children>
+                  <TextField fx:id="txtSearch" onKeyReleased="#handleSearch" prefWidth="250.0" promptText="Search SKU or Name..." />
+                  <ComboBox fx:id="comboCategoryFilter" onAction="#handleCategoryFilter" prefWidth="150.0" promptText="Category Filter" />
+                  <VBox HBox.hgrow="ALWAYS" />
+                  <Button mnemonicParsing="false" onAction="#handleNewProduct" styleClass="button-secondary" text="🆕 Add New" />
+               </children>
+            </HBox>
+            
+            <TableView fx:id="tableProducts" onMouseClicked="#handleTableClick" VBox.vgrow="ALWAYS">
+              <columns>
+                <TableColumn fx:id="colSku" prefWidth="110.0" text="SKU" />
+                <TableColumn fx:id="colName" prefWidth="180.0" text="Product Name" />
+                  <TableColumn fx:id="colCategory" prefWidth="110.0" text="Category" />
+                  <TableColumn fx:id="colCost" prefWidth="80.0" text="Cost Price" />
+                  <TableColumn fx:id="colRetail" prefWidth="80.0" text="Retail Price" />
+                  <TableColumn fx:id="colStock" prefWidth="80.0" text="Stock Qty" />
+                  <TableColumn fx:id="colAisle" prefWidth="90.0" text="Aisle/Rack" />
+              </columns>
+            </TableView>
+         </children>
+      </VBox>
+      
+      <VBox prefWidth="540.0" styleClass="card" HBox.hgrow="NEVER">
+         <children>
+            <Label text="Product Details Registry" textFill="#00adb5">
+               <font>
+                  <Font name="System Bold" size="16.0" />
+               </font>
+               <VBox.margin>
+                  <Insets bottom="15.0" />
+               </VBox.margin>
+            </Label>
+            
+            <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-border-color: transparent;" VBox.vgrow="ALWAYS">
+               <content>
+                  <VBox spacing="12.0">
+                     <children>
+                        <!-- Section 1: Identification -->
+                        <VBox spacing="10.0" styleClass="form-section-card">
+                           <children>
+                              <Label style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #00adb5;" text="IDENTIFICATION" />
+                              <GridPane hgap="10.0" vgap="10.0">
+                                 <columnConstraints>
+                                    <ColumnConstraints hgrow="SOMETIMES" minWidth="80.0" prefWidth="100.0" />
+                                    <ColumnConstraints hgrow="ALWAYS" minWidth="120.0" prefWidth="160.0" />
+                                    <ColumnConstraints hgrow="SOMETIMES" minWidth="80.0" prefWidth="100.0" />
+                                    <ColumnConstraints hgrow="ALWAYS" minWidth="120.0" prefWidth="160.0" />
+                                 </columnConstraints>
+                                 <rowConstraints>
+                                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                 </rowConstraints>
+                                 <children>
+                                    <Label text="Product ID:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                    <TextField fx:id="txtProductId" disable="true" editable="false" promptText="Auto-assigned" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                    
+                                    <Label text="SKU Code *:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                                    <TextField fx:id="txtSku" promptText="Alphanumeric..." GridPane.columnIndex="3" GridPane.rowIndex="0" />
+                                    
+                                    <Label text="Name *:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                    <TextField fx:id="txtProductName" promptText="Enter product name..." GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="1" />
+                                    
+                                    <Label text="Description:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                                    <TextField fx:id="txtDescription" promptText="Optional details..." GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="2" />
+                                 </children>
+                              </GridPane>
+                           </children>
+                        </VBox>
+
+                        <!-- Section 2: Classification -->
+                        <VBox spacing="10.0" styleClass="form-section-card">
+                           <children>
+                              <Label style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #00adb5;" text="CLASSIFICATION &amp; SUPPLY" />
+                              <GridPane hgap="10.0" vgap="10.0">
+                                 <columnConstraints>
+                                    <ColumnConstraints hgrow="SOMETIMES" minWidth="80.0" prefWidth="100.0" />
+                                    <ColumnConstraints hgrow="ALWAYS" minWidth="120.0" prefWidth="160.0" />
+                                    <ColumnConstraints hgrow="SOMETIMES" minWidth="80.0" prefWidth="100.0" />
+                                    <ColumnConstraints hgrow="ALWAYS" minWidth="120.0" prefWidth="160.0" />
+                                 </columnConstraints>
+                                 <rowConstraints>
+                                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                 </rowConstraints>
+                                 <children>
+                                    <Label text="Category *:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                    <ComboBox fx:id="comboCategory" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                    
+                                    <Label text="Brand:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                                    <ComboBox fx:id="comboBrand" maxWidth="1.7976931348623157E308" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+                                    
+                                    <Label text="Supplier *:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                    <ComboBox fx:id="comboSupplier" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="1" />
+                                 </children>
+                              </GridPane>
+                           </children>
+                        </VBox>
+
+                        <!-- Section 3: Financials & Stock -->
+                        <VBox spacing="10.0" styleClass="form-section-card">
+                           <children>
+                              <Label style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #00adb5;" text="INVENTORY &amp; FINANCIALS" />
+                              <GridPane hgap="10.0" vgap="10.0">
+                                 <columnConstraints>
+                                    <ColumnConstraints hgrow="SOMETIMES" minWidth="80.0" prefWidth="100.0" />
+                                    <ColumnConstraints hgrow="ALWAYS" minWidth="120.0" prefWidth="160.0" />
+                                    <ColumnConstraints hgrow="SOMETIMES" minWidth="80.0" prefWidth="100.0" />
+                                    <ColumnConstraints hgrow="ALWAYS" minWidth="120.0" prefWidth="160.0" />
+                                 </columnConstraints>
+                                 <rowConstraints>
+                                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                 </rowConstraints>
+                                 <children>
+                                    <Label text="Cost ($) *:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                    <TextField fx:id="txtCostPrice" promptText="Purchase price..." GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                    
+                                    <Label text="Retail ($) *:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                                    <TextField fx:id="txtRetailPrice" promptText="Selling price..." GridPane.columnIndex="3" GridPane.rowIndex="0" />
+                                    
+                                    <Label text="Stock Qty *:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                    <TextField fx:id="txtStockQty" promptText="Current count..." GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                    
+                                    <Label text="Aisle/Shelf:" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                                    <TextField fx:id="txtAisle" promptText="Location..." GridPane.columnIndex="3" GridPane.rowIndex="1" />
+                                 </children>
+                              </GridPane>
+                           </children>
+                        </VBox>
+
+                        <!-- Section 4: Lifecycle -->
+                        <VBox spacing="10.0" styleClass="form-section-card">
+                           <children>
+                              <Label style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #00adb5;" text="LIFECYCLE &amp; EXPIRY" />
+                              <GridPane hgap="10.0" vgap="10.0">
+                                 <columnConstraints>
+                                    <ColumnConstraints hgrow="SOMETIMES" minWidth="80.0" prefWidth="100.0" />
+                                    <ColumnConstraints hgrow="ALWAYS" minWidth="120.0" prefWidth="160.0" />
+                                    <ColumnConstraints hgrow="SOMETIMES" minWidth="80.0" prefWidth="100.0" />
+                                    <ColumnConstraints hgrow="ALWAYS" minWidth="120.0" prefWidth="160.0" />
+                                 </columnConstraints>
+                                 <rowConstraints>
+                                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                 </rowConstraints>
+                                 <children>
+                                    <Label text="Perishable?:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                    <CheckBox fx:id="checkPerishable" mnemonicParsing="false" onAction="#handlePerishableToggle" text="Yes" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                    
+                                    <Label text="Expiry Date:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                                    <DatePicker fx:id="pickerExpiryDate" disable="true" maxWidth="1.7976931348623157E308" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+                                 </children>
+                              </GridPane>
+                           </children>
+                        </VBox>
+                        
+                        <VBox alignment="CENTER" spacing="10.0">
+                           <children>
+                              <Label text="Product Verification Image" style="-fx-text-fill: -text-secondary;" />
+                              <ImageView fx:id="imgProduct" fitHeight="120.0" fitWidth="120.0" pickOnBounds="true" preserveRatio="true" style="-fx-border-color: #393e46; -fx-border-width: 1px;" />
+                              <Button mnemonicParsing="false" onAction="#handleImageUpload" styleClass="button-secondary" text="📁 Select Image" />
+                           </children>
+                           <padding>
+                              <Insets bottom="10.0" top="10.0" />
+                           </padding>
+                        </VBox>
+                        
+                        <HBox spacing="10.0">
+                           <children>
+                              <Button fx:id="btnSave" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleSaveProduct" styleClass="button-primary" text="💾 SAVE PRODUCT" HBox.hgrow="ALWAYS" />
+                              <Button fx:id="btnDelete" mnemonicParsing="false" onAction="#handleDeleteProduct" styleClass="button-danger" text="🗑️ Delete" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+               </content>
+            </ScrollPane>
+         </children>
+      </VBox>
+   </children>
+   <stylesheets>
+      <URL value="@../css/dark_theme.css" />
+   </stylesheets>
+      </HBox>
+   </content>
+</ScrollPane>

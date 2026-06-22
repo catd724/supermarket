@@ -1,0 +1,24 @@
+# Maven build target directory
+target/
+
+# Compiled class files
+*.class
+
+# Log files
+*.log
+chrome_output.txt
+
+# Generated PDF and temporary reports
+ESMS_Project_Report.pdf
+test.pdf
+
+# Project IDE settings files
+.project
+.classpath
+.settings/
+.idea/
+*.iml
+.vscode/
+
+# Local configuration properties containing sensitive settings
+src/main/resources/db.properties

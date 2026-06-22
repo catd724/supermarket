@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.LineChart?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox spacing="20.0" styleClass="root" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.supermarket.erp.controllers.DashboardController">
+   <children>
+      <HBox alignment="CENTER_LEFT">
+         <children>
+            <VBox>
+               <children>
+                  <Label text="System Analytics Dashboard" textFill="#eeeeee">
+                     <font>
+                        <Font name="System Bold" size="24.0" />
+                     </font>
+                  </Label>
+                  <Label text="Real-time KPI metrics and sales distributions" textFill="#a9a9b3" />
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+      
+      <GridPane hgap="15.0" vgap="15.0">
+        <columnConstraints>
+          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+        </columnConstraints>
+        <rowConstraints>
+          <RowConstraints minHeight="10.0" prefHeight="100.0" vgrow="SOMETIMES" />
+        </rowConstraints>
+         <children>
+            <VBox fx:id="cardRevenue" prefHeight="200.0" prefWidth="100.0" styleClass="card, card-accent-teal" GridPane.columnIndex="0">
+               <children>
+                  <Label styleClass="card-title" text="TODAY'S REVENUE" />
+                  <Label fx:id="lblRevenueToday" styleClass="card-value" text="\$0.00" />
+               </children>
+            </VBox>
+            <VBox fx:id="cardProfit" prefHeight="200.0" prefWidth="100.0" styleClass="card, card-accent-green" GridPane.columnIndex="1">
+               <children>
+                  <Label styleClass="card-title" text="TODAY'S NET PROFIT" />
+                  <Label fx:id="lblProfitToday" styleClass="card-value" text="\$0.00" />
+               </children>
+            </VBox>
+            <VBox fx:id="cardTransactions" prefHeight="200.0" prefWidth="100.0" styleClass="card, card-accent-teal" GridPane.columnIndex="2">
+               <children>
+                  <Label styleClass="card-title" text="TRANSACTION COUNT" />
+                  <Label fx:id="lblTransactionsToday" styleClass="card-value" text="0" />
+               </children>
+            </VBox>
+            <VBox fx:id="cardSKUs" prefHeight="200.0" prefWidth="100.0" styleClass="card, card-accent-teal" GridPane.columnIndex="3">
+               <children>
+                  <Label styleClass="card-title" text="ACTIVE SKU CATALOG" />
+                  <Label fx:id="lblActiveSKUs" styleClass="card-value" text="0" />
+               </children>
+            </VBox>
+         </children>
+      </GridPane>
+      
+      <HBox spacing="15.0" VBox.vgrow="ALWAYS">
+         <children>
+            <VBox prefWidth="320.0" spacing="10.0" styleClass="card" HBox.hgrow="NEVER">
+               <children>
+                  <Label text="⚠️ Real-Time Stock &amp; Expiry Alerts" textFill="#ff2e63">
+                     <font>
+                        <Font name="System Bold" size="14.0" />
+                     </font>
+                  </Label>
+                  <ListView fx:id="listAlerts" style="-fx-background-color: transparent; -fx-border-color: transparent;" VBox.vgrow="ALWAYS" />
+               </children>
+            </VBox>
+            
+            <LineChart fx:id="chartSalesTrend" title="Weekly Revenue &amp; Net Profit Trend" HBox.hgrow="ALWAYS">
+              <xAxis>
+                <CategoryAxis side="BOTTOM" />
+              </xAxis>
+              <yAxis>
+                <NumberAxis side="LEFT" />
+              </yAxis>
+            </LineChart>
+            
+            <PieChart fx:id="chartCategories" prefWidth="350.0" title="Category Sales Distribution" HBox.hgrow="NEVER" />
+         </children>
+      </HBox>
+   </children>
+   <stylesheets>
+      <URL value="@../css/dark_theme.css" />
+   </stylesheets>
+</VBox>
